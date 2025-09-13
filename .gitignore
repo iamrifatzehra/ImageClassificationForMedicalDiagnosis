@@ -1,37 +1,81 @@
+# =========================
 # Python cache and compiled files
+# =========================
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
+*.pdb
+*.so
+*.dll
 
+# =========================
 # Virtual environments
+# =========================
 .venv/
 venv/
 env/
+ENV/
+.conda/
+*.egg-info/
 
+# =========================
 # Jupyter Notebook checkpoints
+# =========================
 .ipynb_checkpoints/
 
+# =========================
 # Logs and temp files
+# =========================
 *.log
 *.tmp
+*.swp
+*.swo
 
-# System files
+# =========================
+# System / IDE files
+# =========================
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
 
-# Datasets (do not push huge datasets to GitHub)
+# =========================
+# Datasets (keep local, not on GitHub)
+# =========================
 brain_tumor_dataset/
 TB_Chest_Database/
 fractured_dataset/
+data/
+dataset/
+datasets/
 
+# =========================
 # Model checkpoints and weights
+# =========================
 *.h5
+*.hdf5
+*.ckpt
 *.pth
 *.pt
+*.onnx
 checkpoints/
 models/
+outputs/
 
-# PDFs or extracted text (optional, since yours looks like study material)
+# =========================
+# PDFs, docs, extracted text
+# =========================
 *.pdf
+*.docx
 *.txt
+
+# =========================
+# Miscellaneous
+# =========================
+*.tar
+*.zip
+*.gz
+*.7z
+*.bak
+*.tmp
