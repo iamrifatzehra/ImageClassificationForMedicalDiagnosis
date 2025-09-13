@@ -1,58 +1,130 @@
-# =========================
-# Python cache and compiled files
-# =========================
+# Byte-compiled / optimized / DLL files
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-*.pdb
+*.py[codz]
+*$py.class
+
+# C extensions
 *.so
-*.dll
 
-# =========================
-# Virtual environments
-# =========================
-.venv/
-venv/
-env/
-ENV/
-.conda/
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
 *.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
 
-# =========================
-# Jupyter Notebook checkpoints
-# =========================
-.ipynb_checkpoints/
+# PyInstaller
+*.manifest
+*.spec
 
-# =========================
-# Logs and temp files
-# =========================
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py.cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Django / Flask / Databases
 *.log
-*.tmp
-*.swp
-*.swo
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+instance/
+.webassets-cache
 
-# =========================
-# System / IDE files
-# =========================
-.DS_Store
-Thumbs.db
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# Spyder / IDE
+.spyderproject
+.spyproject
+.ropeproject
 .vscode/
 .idea/
 
-# =========================
-# Datasets (keep local, not on GitHub)
-# =========================
-brain_tumor_dataset/
-TB_Chest_Database/
-fractured_dataset/
+# Python environments
+.env
+.envrc
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.pdm-python
+.pdm-build/
+.pixi
+
+# mypy / pytype / pyre
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# Ruff cache
+.ruff_cache/
+
+# PyPI config
+.pypirc
+
+# Cursor editor
+.cursorignore
+.cursorindexingignore
+
+# Marimo
+marimo/_static/
+marimo/_lsp/
+__marimo__/
+
+# ============================
+# 🔹 Project-specific ignores
+# ============================
+
+# Datasets (don’t upload large image/CSV data to GitHub)
 data/
 dataset/
 datasets/
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.json
 
-# =========================
-# Model checkpoints and weights
-# =========================
+# Model weights / checkpoints
 *.h5
 *.hdf5
 *.ckpt
@@ -61,21 +133,10 @@ datasets/
 *.onnx
 checkpoints/
 models/
+saved_models/
+
+# Training outputs / logs
+logs/
+runs/
 outputs/
-
-# =========================
-# PDFs, docs, extracted text
-# =========================
-*.pdf
-*.docx
-*.txt
-
-# =========================
-# Miscellaneous
-# =========================
-*.tar
-*.zip
-*.gz
-*.7z
-*.bak
-*.tmp
+results/
