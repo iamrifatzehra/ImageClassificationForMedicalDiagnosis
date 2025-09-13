@@ -118,6 +118,9 @@ __marimo__/
 data/
 dataset/
 datasets/
+brain_tumor_dataset/
+TB_Chest_Database/
+fractured_dataset/
 *.csv
 *.tsv
 *.xls
@@ -140,3 +143,8 @@ logs/
 runs/
 outputs/
 results/
+
+# Tools and extracted files
+tools/
+*.pdf
+*.txt
