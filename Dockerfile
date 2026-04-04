@@ -17,8 +17,9 @@ RUN pip install --no-cache-dir --upgrade pip \
 
 COPY app.py .
 COPY templates ./templates
-COPY static ./static
 COPY models ./models
+
+RUN mkdir -p static/uploads
 
 EXPOSE 8000
 
