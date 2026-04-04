@@ -84,7 +84,7 @@
             <p class="mb-0 fw-bold">If no visualizations are shown, models have not been trained yet.</p>
         </div>
         
-        {% if not visualizations or not any(vis.get('confusion_matrix') for vis in visualizations.values()) %}
+        {% if not visualizations or not has_evaluation_data %}
         <div class="no-data-card mt-4">
             <i class="fas fa-chart-line" style="font-size: 4rem; color: #ccc; margin-bottom: 20px;"></i>
             <h3>No Evaluation Data Available</h3>

@@ -25,6 +25,7 @@ os.makedirs(app.config['MODEL_FOLDER'], exist_ok=True)
 tuberculosis_model = None
 brain_tumor_model = None
 fracture_model = None
+models_initialized = False
 
 # Model paths
 MODEL_PATHS = {
@@ -51,7 +52,7 @@ class SimpleResNet50(nn.Module):
 
 # Load PyTorch models
 def load_models():
-    global tuberculosis_model, brain_tumor_model, fracture_model
+    global tuberculosis_model, brain_tumor_model, fracture_model, models_initialized
     # Tuberculosis model
     tuberculosis_model = models.resnet50(pretrained=False)
     num_features = tuberculosis_model.fc.in_features
@@ -85,6 +86,12 @@ def load_models():
     )
     fracture_model.load_state_dict(torch.load(MODEL_PATHS['fracture'], map_location=torch.device('cpu')), strict=False)
     fracture_model.eval()
+    models_initialized = True
+
+def ensure_models_loaded():
+    if DEMO_MODE or models_initialized:
+        return
+    load_models()
 
 # Preprocess image for PyTorch model
 preprocess_transform = transforms.Compose([
@@ -105,6 +112,14 @@ def preprocess_image(img, target_size=(224, 224)):
 def index():
     return render_template('index.html')
 
+@app.route('/health', methods=['GET'])
+def health():
+    return jsonify({
+        'status': 'ok',
+        'demo_mode': DEMO_MODE,
+        'models_loaded': models_initialized
+    })
+
 @app.route('/predict', methods=['POST'])
 def predict():
     if 'image' not in request.files:
@@ -117,6 +132,8 @@ def predict():
         return jsonify({'error': 'No image selected'})
         
     try:
+        ensure_models_loaded()
+
         # Read and preprocess the image
         img = Image.open(io.BytesIO(file.read()))
         
@@ -244,12 +261,25 @@ def model_evaluation():
                 'training_history': f'{model_type}_training_history.png' if os.path.exists(f'visualizations/{model_type}_training_history.png') else None,
                 'classification_report': f'{model_type}_classification_report.txt' if os.path.exists(f'visualizations/{model_type}_classification_report.txt') else None
             }
-    
-    return render_template('model_evaluation.html', visualizations=visualizations)
+
+    has_evaluation_data = any(
+        model_assets.get('confusion_matrix')
+        for model_assets in visualizations.values()
+    )
+
+    return render_template(
+        'model_evaluation.html',
+        visualizations=visualizations,
+        has_evaluation_data=has_evaluation_data
+    )
 
 def initialize_models():
-    load_models()
+    ensure_models_loaded()
 
 if __name__ == '__main__':
     initialize_models()
-    app.run(debug=True) 
+    app.run(
+        host='0.0.0.0',
+        port=int(os.getenv('PORT', '5000')),
+        debug=os.getenv('FLASK_DEBUG', '').lower() in {'1', 'true', 'yes'}
+    )
