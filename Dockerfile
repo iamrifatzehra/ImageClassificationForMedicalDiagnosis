@@ -13,7 +13,8 @@ RUN apt-get update \
 COPY requirements-runtime.txt .
 
 RUN pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir -r requirements-runtime.txt
+    && pip install --no-cache-dir -r requirements-runtime.txt \
+    && pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch torchvision
 
 COPY app.py .
 COPY templates ./templates
